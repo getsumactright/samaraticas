@@ -38,13 +38,16 @@
       <span class="block w-6 h-px bg-ink"></span>
     </button>
   </div>
-  <div id="mobile-menu" class="md:hidden fixed inset-0 top-[73px] bg-bg border-t border-line px-6 py-10 flex flex-col gap-6 font-display text-3xl transition-opacity transition-visibility duration-300 invisible opacity-0">
-    <a href="#portfolio" class="menu-link">Portfolio</a>
-    <a href="#about" class="menu-link">About</a>
-    <a href="#services" class="menu-link">Services</a>
-    <a href="#contact" class="menu-link">Contact</a>
-  </div>
 </header>
+<!-- Mobile menu is a SIBLING of header, not nested inside it: header's
+     backdrop-blur creates a new containing block for fixed descendants,
+     which would squash this panel's fixed inset-0 to header's own height. -->
+<div id="mobile-menu" class="md:hidden fixed inset-0 top-[73px] z-50 bg-bg border-t border-line px-6 py-10 flex flex-col gap-6 font-display text-3xl transition-opacity transition-visibility duration-300 invisible opacity-0">
+  <a href="#portfolio" class="menu-link">Portfolio</a>
+  <a href="#about" class="menu-link">About</a>
+  <a href="#services" class="menu-link">Services</a>
+  <a href="#contact" class="menu-link">Contact</a>
+</div>
 
 <main>
 
